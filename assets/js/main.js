@@ -376,8 +376,9 @@
       const host = el.classList.contains('arrow') ? el.closest('.service-row') : el;
       host.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-        const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        const clamp = (v) => Math.max(-1, Math.min(1, v));
+        const dx = clamp((e.clientX - (r.left + r.width / 2)) / r.width);
+        const dy = clamp((e.clientY - (r.top + r.height / 2)) / r.height);
         el.style.transform = `translate(${(dx * 8).toFixed(1)}px, ${(dy * 6).toFixed(1)}px)`;
       });
       host.addEventListener('pointerleave', () => { el.style.transform = ''; });
@@ -420,7 +421,7 @@
       row.addEventListener('pointermove', (e) => {
         const r = row.getBoundingClientRect();
         thumb.style.setProperty('--ty', `${e.clientY - r.top}px`);
-        thumb.style.setProperty('--tx', `${Math.min(Math.max(e.clientX - r.left - 130, 200), r.width - 420)}px`);
+        thumb.style.setProperty('--tx', `${Math.min(Math.max(e.clientX - r.left - 130, r.width * 0.45), r.width * 0.78 - 260)}px`);
       });
     });
   }
