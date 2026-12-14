@@ -338,10 +338,25 @@
         }
       } else {
         const sms = `sms:+14077317903${/iPhone|iPad|Mac/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(summary)}`;
-        status.innerHTML = `<h3>Almost done — send it our way.</h3><p>Tap below to text your project details straight to our team, or give us a call. We usually respond the same day.</p><div class="btn-row"><a class="btn" href="${sms}"><span>Text my details</span></a><a class="btn btn--ghost" href="tel:+14077317903"><span>Call (407) 731-7903</span></a></div>`;
+        status.innerHTML = `<h3>Almost done — send it our way.</h3><p>Choose how to send your project details to our team. We usually respond the same day.</p><div class="btn-row"><a class="btn" href="${sms}"><span>Text my details</span></a><a class="btn btn--ghost" href="mailto:info@alchemy-home.com?subject=${encodeURIComponent('Consultation request – ' + data.get('name'))}&body=${encodeURIComponent(summary)}"><span>Email my details</span></a><a class="btn btn--ghost" href="tel:+14077317903"><span>Call (407) 731-7903</span></a></div>`;
         status.classList.add('is-visible'); status.setAttribute('tabindex', '-1'); status.focus();
       }
     });
+  }
+
+  /* ---------- Fit the hero wordmark to the container width ---------- */
+  const wordWrap = $('.hero-word-wrap');
+  if (wordWrap) {
+    const word = $('.hero-word', wordWrap);
+    const fit = () => {
+      wordWrap.style.fontSize = '100px';
+      const w = word.scrollWidth;
+      const avail = wordWrap.parentElement.clientWidth;
+      if (w) wordWrap.style.fontSize = `${Math.min(100 * avail / w, 420).toFixed(2)}px`;
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', fit, { passive: true });
   }
 
   /* ---------- Year ---------- */

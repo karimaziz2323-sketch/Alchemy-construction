@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alchemy-home.com/sitemap.xml
