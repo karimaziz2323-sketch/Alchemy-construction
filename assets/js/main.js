@@ -359,6 +359,90 @@
     window.addEventListener('resize', fit, { passive: true });
   }
 
+  /* ---------- Micro-interactions ---------- */
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Rolling labels on buttons and arrow links
+  $$('.btn > span:first-child, .link-arrow > span:first-child, .header-cta > span').forEach((span) => {
+    if (span.querySelector('.roll')) return;
+    const text = span.textContent;
+    span.innerHTML = `<span class="roll"><span>${text}</span><span aria-hidden="true">${text}</span></span>`;
+  });
+
+  if (finePointer && !reduceMotion.matches) {
+    // Magnetic buttons: drift a few pixels toward the cursor
+    $$('.btn, .round-btn, .service-row .arrow, .menu-toggle').forEach((el) => {
+      el.classList.add('magnetic');
+      const host = el.classList.contains('arrow') ? el.closest('.service-row') : el;
+      host.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+        const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        el.style.transform = `translate(${(dx * 8).toFixed(1)}px, ${(dy * 6).toFixed(1)}px)`;
+      });
+      host.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+
+    // Sliding highlight behind the nav links
+    const navUl = $('.nav ul');
+    if (navUl) {
+      const pill = document.createElement('span'); pill.className = 'nav-pill'; navUl.prepend(pill);
+      $('.nav').classList.add('has-pill');
+      const moveTo = (a) => {
+        if (!a) { pill.style.opacity = '0'; return; }
+        pill.style.width = `${a.offsetWidth}px`;
+        pill.style.transform = `translateX(${a.parentElement.offsetLeft}px)`;
+        pill.style.opacity = '1';
+      };
+      const current = $('a[aria-current="page"]', navUl);
+      requestAnimationFrame(() => moveTo(current));
+      $$('a', navUl).forEach((a) => a.addEventListener('pointerenter', () => moveTo(a)));
+      navUl.addEventListener('pointerleave', () => moveTo(current));
+      window.addEventListener('resize', () => moveTo(current), { passive: true });
+    }
+
+    // "View" chip that follows the cursor over project images
+    const projects = $$('.project');
+    if (projects.length) {
+      const chip = document.createElement('div');
+      chip.className = 'cursor-chip'; chip.setAttribute('aria-hidden', 'true'); chip.textContent = 'View';
+      document.body.appendChild(chip); document.body.classList.add('has-chip');
+      window.addEventListener('pointermove', (e) => { chip.style.setProperty('--x', `${e.clientX}px`); chip.style.setProperty('--y', `${e.clientY}px`); }, { passive: true });
+      projects.forEach((p) => {
+        p.addEventListener('pointerenter', () => chip.classList.add('is-on'));
+        p.addEventListener('pointerleave', () => chip.classList.remove('is-on'));
+      });
+    }
+
+    // Services thumbnail trails the cursor inside its row
+    $$('.service-row').forEach((row) => {
+      const thumb = $('.thumb', row); if (!thumb) return;
+      row.addEventListener('pointermove', (e) => {
+        const r = row.getBoundingClientRect();
+        thumb.style.setProperty('--ty', `${e.clientY - r.top}px`);
+        thumb.style.setProperty('--tx', `${Math.min(Math.max(e.clientX - r.left - 130, 200), r.width - 420)}px`);
+      });
+    });
+  }
+
+  // Marquee speeds up with scroll, then eases back
+  const mTrack = $('.marquee-track');
+  if (mTrack && mTrack.getAnimations && !reduceMotion.matches) {
+    let anim = null; let lastScroll = window.scrollY; let boost = 0; let running = false;
+    const tickM = () => {
+      if (!running) return;
+      anim = anim || mTrack.getAnimations()[0];
+      const y = window.scrollY; const v = Math.abs(y - lastScroll); lastScroll = y;
+      boost = Math.min(boost * 0.92 + v * 0.06, 6);
+      if (anim) anim.playbackRate = 1 + boost;
+      requestAnimationFrame(tickM);
+    };
+    new IntersectionObserver((e) => {
+      running = e[0].isIntersecting;
+      if (running) { lastScroll = window.scrollY; requestAnimationFrame(tickM); }
+    }).observe(mTrack.parentElement);
+  }
+
   /* ---------- Year ---------- */
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 

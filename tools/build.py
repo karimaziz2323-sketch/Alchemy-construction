@@ -375,16 +375,17 @@ home = f'''
       <div data-reveal><p class="lede" style="margin-bottom:1.5rem">A look at the kitchens, baths, pools and outdoor rooms we love to build.</p><a class="link-arrow" href="portfolio.html"><span>View full portfolio</span>{icon("arrow")}</a></div>
     </div>
     <div class="projects-grid projects-grid--feature">{feat_html}</div>
+    <p class="swipe-hint" aria-hidden="true">Swipe to see more {icon("arrow")}</p>
   </div>
 </section>
 
-<section class="section on-dark" aria-labelledby="fl-title" style="background:var(--green-2)">
+<section class="section bg-sand" aria-labelledby="fl-title">
   <div class="container">
     <div class="section-head section-head--split">
-      <div><p class="eyebrow" data-reveal>Built for Florida</p><h2 id="fl-title" class="h2 split-lines" style="margin-top:1.25rem">Beautiful is the start.<br><em class="display-italic" style="color:var(--gold)">Built to last is the standard.</em></h2></div>
+      <div><p class="eyebrow" data-reveal>Built for Florida</p><h2 id="fl-title" class="h2 split-lines" style="margin-top:1.25rem">Beautiful is the start.<br><em class="display-italic">Built to last is the standard.</em></h2></div>
       <p class="lede" data-reveal>Florida homes face heat, humidity and hurricane season. Every material we choose and every detail we build accounts for it.</p>
     </div>
-    {florida_features()}
+    {florida_features(light=True)}
   </div>
 </section>
 
@@ -492,13 +493,13 @@ services = f'''
 <nav class="svc-nav" aria-label="Services"><div class="container"><ul>{svc_nav}</ul></div></nav>
 <div class="container">{svc_sections}</div>
 
-<section class="section on-dark" style="background:var(--green-2)" aria-labelledby="fl2-title">
+<section class="section bg-sand" aria-labelledby="fl2-title">
   <div class="container">
     <div class="section-head section-head--split">
-      <div><p class="eyebrow" data-reveal>Every project</p><h2 id="fl2-title" class="h2 split-lines" style="margin-top:1.25rem">Built for life<br><em class="display-italic" style="color:var(--gold)">in Florida.</em></h2></div>
+      <div><p class="eyebrow" data-reveal>Every project</p><h2 id="fl2-title" class="h2 split-lines" style="margin-top:1.25rem">Built for life<br><em class="display-italic">in Florida.</em></h2></div>
       <p class="lede" data-reveal>No matter the size of the job, the same standards apply.</p>
     </div>
-    {florida_features()}
+    {florida_features(light=True)}
   </div>
 </section>
 
