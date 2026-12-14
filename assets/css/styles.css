@@ -767,3 +767,5 @@ h1 em, h2 em, h3 em, .statement em, .display-italic {
 /* Print */
 @media print { .site-header, .call-bar, .mobile-menu, .marquee, .hero-media, .cta-band .bg { display: none !important; } .hero, .page-hero { min-height: auto; color: var(--ink); background: none; } }
 @media (max-width: 639px) { .form-foot .btn { width: 100%; } .hero-foot { gap: 1rem; } }
+.project { align-content: start; align-self: start; }
+.site-header.is-hidden .container { box-shadow: none; }
