@@ -90,7 +90,7 @@ SERVICES = [
     ("whole-home", "Whole-Home Renovations", "Gut-to-studs transformations that rethink layout, light and flow.", P["whole-home"], "Bright open-concept living and dining room with neutral finishes"),
     ("kitchens", "Kitchen Remodels", "Islands, custom cabinetry and stone that make the kitchen the heart of home.", P["kitchen-marble"], "Modern kitchen with a large marble waterfall island and bar stools"),
     ("bathrooms", "Bathroom Remodels", "Spa-inspired primary baths, walk-in showers and freestanding tubs.", P["bath-spa"], "Remodeled bathroom with double vanity and freestanding soaking tub"),
-    ("partial", "Partial Remodels", "Targeted updates: flooring, built-ins, room conversions and additions.", P["living-refresh"], "Refreshed living room with large window and contemporary furniture"),
+    ("partial", "Additions &amp; Partial Remodels", "Room additions, garage conversions, flooring, built-ins and targeted updates.", P["living-refresh"], "Refreshed living room with large window and contemporary furniture"),
     ("pools", "Pools &amp; Spas", "New pools, spas and full pool remodels designed around how you live.", P["pool-family"], "Backyard swimming pool with paver deck behind a two-story home"),
     ("outdoor", "Outdoor Living", "Outdoor kitchens, lanais, pergolas and paver patios made for Florida evenings.", P["outdoor-kitchen"], "Covered outdoor kitchen and lounge area next to a pool"),
 ]
@@ -135,9 +135,9 @@ def header(page):
     return f'''<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="index.html" aria-label="Alchemy Construction, home">
+    <a class="brand" href="index.html" aria-label="Alchemy Construction and Remodeling, home">
       {MARK}
-      <span class="brand-text"><span class="brand-name">alchemy<i>.</i></span><span class="brand-sub">CONSTRUCTION</span></span>
+      <span class="brand-text"><span class="brand-name">alchemy<i>.</i></span><span class="brand-sub">CONSTRUCTION &amp; REMODELING</span></span>
     </a>
     <nav class="nav" aria-label="Primary"><ul>{links}</ul></nav>
     <div class="header-actions">
@@ -176,8 +176,8 @@ def footer():
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="Alchemy Construction, home">{MARK}<span class="brand-text"><span class="brand-name">alchemy<i>.</i></span><span class="brand-sub">CONSTRUCTION</span></span></a>
-        <p>Residential remodeling, pools and outdoor living. Based in Orlando, serving homeowners across Central Florida.</p>
+        <a class="brand" href="index.html" aria-label="Alchemy Construction and Remodeling, home">{MARK}<span class="brand-text"><span class="brand-name">alchemy<i>.</i></span><span class="brand-sub">CONSTRUCTION &amp; REMODELING</span></span></a>
+        <p>Residential construction, remodeling, pools and outdoor living. Based in Orlando, serving homeowners across Central Florida.</p>
       </div>
       <div><h2>Services</h2><ul>{svc}</ul></div>
       <div><h2>Company</h2><ul><li><a href="about.html">About us</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="services.html#faq">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
@@ -186,7 +186,7 @@ def footer():
     <div class="footer-big" aria-hidden="true">alchemy<i>.</i></div>
   </div>
   <div class="container footer-bottom">
-    <span>© <span data-year>2026</span> Alchemy Construction. All rights reserved.</span>
+    <span>© <span data-year>2026</span> Alchemy Construction and Remodeling LLC. All rights reserved.</span>
     <!-- Florida law requires your contractor license number in advertising: replace the text below with e.g. "FL Lic. #CBC1234567" -->
     <span>Licensed &amp; insured in the State of Florida</span>
   </div>
@@ -299,10 +299,10 @@ home = f'''
     <div class="hero-top">
       <div style="display:grid;gap:1.25rem">
         <p class="eyebrow" data-intro style="--d:500">Orlando · Serving all of Central Florida</p>
-        <h1 class="split-lines">Remodeling, pools &amp;<br>outdoor living that<br><em>feels like home.</em></h1>
+        <h1 class="split-lines">Construction &amp;<br>remodeling that<br><em>feels like home.</em></h1>
       </div>
       <div style="display:grid;gap:1.5rem">
-        <p class="lede" data-intro style="--d:900">Kitchens, baths, whole-home renovations, pools and outdoor rooms — designed and built by one dedicated team, from first sketch to final walkthrough.</p>
+        <p class="lede" data-intro style="--d:900">Residential construction, additions, full and partial remodels, pools and outdoor rooms — designed and built by one dedicated team, from first sketch to final walkthrough.</p>
         <div class="btn-row" data-intro style="--d:1050">
           <a class="btn btn--light" href="contact.html"><span>Book a free consultation</span>{icon("arrow")}</a>
           <a class="btn btn--outline-light" href="portfolio.html"><span>See our work</span></a>
@@ -323,7 +323,7 @@ home = f'''
   <div class="container">
     <div class="intro-center">
       <p class="eyebrow" data-reveal>Who we are</p>
-      <h2 id="intro-title" class="statement statement--center scrub-words">We’re Alchemy, an Orlando remodeling company that turns <em>dated rooms and tired backyards</em> into spaces you’ll love coming home to.</h2>
+      <h2 id="intro-title" class="statement statement--center scrub-words">We’re Alchemy, an Orlando construction and remodeling company that turns <em>raw plans, dated rooms and tired backyards</em> into spaces you’ll love coming home to.</h2>
       <div class="intro-copy" data-reveal>
         <p class="lede">For more than five years, Central Florida families have trusted us with the projects that matter most: the kitchen they cook in every night, the bath they start each day in, and the backyard where summers happen.</p>
         <a class="btn btn--ghost" href="about.html"><span>Our story</span>{icon("arrow")}</a>
@@ -341,7 +341,7 @@ home = f'''
 <section class="section bg-sand" aria-labelledby="services-title">
   <div class="container">
     <div class="section-head section-head--split">
-      <div><p class="eyebrow" data-reveal>What we do</p><h2 id="services-title" class="h2 split-lines" style="margin-top:1.25rem">Full and partial remodels,<br><em class="display-italic">inside and out.</em></h2></div>
+      <div><p class="eyebrow" data-reveal>What we do</p><h2 id="services-title" class="h2 split-lines" style="margin-top:1.25rem">Construction &amp; remodeling,<br><em class="display-italic">inside and out.</em></h2></div>
       <p class="lede" data-reveal>Whether it’s one room or the whole house, the pool or the patio — we bring the same craftsmanship, clear communication and respect for your home.</p>
     </div>
     <div class="services-list" data-stagger="80">{svc_rows}</div>
@@ -431,9 +431,9 @@ home = f'''
 
 {cta_band()}
 '''
-home += f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Alchemy Construction","url":"{SITE}","telephone":"+1-407-731-7903","email":"{EMAIL}","logo":"{SITE}assets/img/logo.svg","image":"{u(P["hero-home"], 1200)}","address":{{"@type":"PostalAddress","addressLocality":"Orlando","addressRegion":"FL","addressCountry":"US"}},"areaServed":[{",".join('{"@type":"City","name":"%s, FL"}' % a for a in AREAS)}],"description":"Residential remodeling, renovations, pools and outdoor living in Orlando and Central Florida."}}</script>'''
-page("index.html", "Alchemy Construction | Remodeling, Pools & Outdoor Living in Orlando, FL",
-     "Orlando-based remodeling company for kitchens, bathrooms, whole-home renovations, pools and outdoor living across Central Florida. Book a free consultation.",
+home += f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Alchemy Construction and Remodeling LLC","url":"{SITE}","telephone":"+1-407-731-7903","email":"{EMAIL}","logo":"{SITE}assets/img/logo.svg","image":"{u(P["hero-home"], 1200)}","address":{{"@type":"PostalAddress","addressLocality":"Orlando","addressRegion":"FL","addressCountry":"US"}},"areaServed":[{",".join('{"@type":"City","name":"%s, FL"}' % a for a in AREAS)}],"description":"Residential construction, remodeling, renovations, pools and outdoor living in Orlando and Central Florida."}}</script>'''
+page("index.html", "Alchemy Construction and Remodeling | Construction, Remodeling, Pools & Outdoor Living in Orlando, FL",
+     "Orlando-based residential construction and remodeling company for kitchens, bathrooms, whole-home renovations, pools and outdoor living across Central Florida. Book a free consultation.",
      home, preload=hero_slides[0][0])
 
 # =====================================================================
@@ -474,7 +474,7 @@ faqs = [
     ("How long will my project take?", "Bathrooms and partial remodels often take a few weeks of construction; kitchens, pools and outdoor kitchens typically take one to three months; whole-home renovations take longer. Design and permitting usually add several weeks up front. You’ll get a written schedule before we start."),
     ("Do you handle permits and HOA approvals?", "Yes. We prepare drawings, pull permits with the county or city, schedule inspections and submit HOA applications when needed."),
     ("Can we live at home during the renovation?", "Usually, yes. We protect floors and furniture, contain dust, keep a clean job site and plan work so you keep access to the essentials. For whole-home projects we’ll talk through phasing options."),
-    ("Are you licensed and insured?", "Yes. Alchemy Construction is a licensed and insured Florida contractor. We’re happy to provide our license and insurance certificates during your consultation."),
+    ("Are you licensed and insured?", "Yes. Alchemy Construction and Remodeling LLC is a licensed and insured Florida contractor. We’re happy to provide our license and insurance certificates during your consultation."),
     ("What areas do you serve?", "We’re based in Orlando and work throughout Central Florida, including Winter Park, Windermere, Lake Nona, Oviedo, Lake Mary, Clermont, Kissimmee and surrounding communities."),
 ]
 faq_html = "".join(f'<details data-reveal><summary>{q}<span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>{a}</p></div></details>' for q, a in faqs)
@@ -485,8 +485,8 @@ services = f'''
   <div class="hero-media" aria-hidden="true"><div data-parallax="0.12" style="height:110%;margin-top:-5%">{img(P["kitchen-white"], "", eager=True)}</div></div>
   <div class="container hero-inner">
     <nav class="breadcrumbs" aria-label="Breadcrumb" data-intro><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Services</span></nav>
-    <h1 id="page-title" class="split-lines">Remodeling, pools<br>&amp; <em>outdoor living.</em></h1>
-    <p class="lede" data-intro style="--d:600">Full and partial remodels for Central Florida homes, all built by one accountable team.</p>
+    <h1 id="page-title" class="split-lines">Construction, remodeling<br>&amp; <em>outdoor living.</em></h1>
+    <p class="lede" data-intro style="--d:600">Residential construction, additions and full or partial remodels for Central Florida homes, all built by one accountable team.</p>
   </div>
 </section>
 <nav class="svc-nav" aria-label="Services"><div class="container"><ul>{svc_nav}</ul></div></nav>
@@ -515,7 +515,7 @@ services = f'''
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{faq_ld}]}}</script>
 {cta_band()}
 '''
-page("services.html", "Services | Kitchen, Bath, Whole-Home Remodels, Pools & Outdoor Living | Alchemy Construction",
+page("services.html", "Services | Kitchen, Bath, Whole-Home Remodels, Pools & Outdoor Living | Alchemy Construction and Remodeling",
      "Whole-home renovations, kitchen and bathroom remodels, partial remodels, pools, spas and outdoor living in Orlando and Central Florida.", services)
 
 # =====================================================================
@@ -571,7 +571,7 @@ portfolio = f'''
 </dialog>
 {cta_band("Picture your home<br><em>in this gallery.</em>")}
 '''
-page("portfolio.html", "Portfolio | Remodels, Pools & Outdoor Living | Alchemy Construction",
+page("portfolio.html", "Portfolio | Remodels, Pools & Outdoor Living | Alchemy Construction and Remodeling",
      "Browse kitchen and bathroom remodels, whole-home renovations, pools and outdoor living projects by Alchemy Construction in Central Florida.", portfolio)
 
 # =====================================================================
@@ -597,7 +597,7 @@ about = f'''
   <div class="container intro-grid">
     <div>
       <p class="eyebrow" data-reveal>Our story</p>
-      <h2 id="story-title" class="statement scrub-words" style="margin-top:1.5rem">Alchemy Construction was founded in Orlando with a simple belief: remodeling your home should feel <em>exciting, not stressful.</em></h2>
+      <h2 id="story-title" class="statement scrub-words" style="margin-top:1.5rem">Alchemy Construction and Remodeling was founded in Orlando with a simple belief: building or remodeling your home should feel <em>exciting, not stressful.</em></h2>
     </div>
     <div class="intro-copy" data-reveal>
       <p class="lede">For more than five years we’ve helped Central Florida homeowners update kitchens and baths, reimagine whole homes and build the backyards they’d always wanted.</p>
@@ -640,8 +640,8 @@ about = f'''
 </section>
 {cta_band()}
 '''
-page("about.html", "About Us | Orlando Remodeling Contractor | Alchemy Construction",
-     "Alchemy Construction is an Orlando-based remodeling company with 5+ years transforming kitchens, baths, whole homes, pools and outdoor spaces across Central Florida.", about)
+page("about.html", "About Us | Orlando Remodeling Contractor | Alchemy Construction and Remodeling",
+     "Alchemy Construction and Remodeling is an Orlando-based residential construction and remodeling company with 5+ years transforming kitchens, baths, whole homes, pools and outdoor spaces across Central Florida.", about)
 
 # =====================================================================
 # CONTACT
@@ -697,7 +697,7 @@ contact = f'''
   </div>
 </section>
 '''
-page("contact.html", "Contact | Free Remodeling Consultation in Orlando | Alchemy Construction",
+page("contact.html", "Contact | Free Remodeling Consultation in Orlando | Alchemy Construction and Remodeling",
      "Request a free in-home consultation for your remodel, pool or outdoor living project in Orlando and Central Florida. Call (407) 731-7903 or email info@alchemy-home.com.", contact)
 
 # =====================================================================
@@ -714,6 +714,6 @@ nf = f'''
   </div>
 </section>
 '''
-page("404.html", "Page not found | Alchemy Construction", "The page you’re looking for could not be found.", nf)
+page("404.html", "Page not found | Alchemy Construction and Remodeling", "The page you’re looking for could not be found.", nf)
 
 print("ok")

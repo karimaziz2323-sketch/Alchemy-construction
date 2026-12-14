@@ -171,7 +171,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.65rem; letter-spacing: -.05em; }
 .brand-name i { font-style: normal; color: var(--bronze); }
 .is-transparent .brand-name i, .site-footer .brand-name i, .menu-open .brand-name i { color: var(--gold); }
-.brand-sub { font-size: .5625rem; font-weight: 600; letter-spacing: .34em; margin-top: .3rem; color: var(--stone); }
+.brand-sub { font-size: .5625rem; font-weight: 600; letter-spacing: .2em; margin-top: .3rem; white-space: nowrap; color: var(--stone); }
 .is-transparent .brand-sub, .site-footer .brand-sub { color: var(--on-dark-muted); }
 .brand-mark .door { fill: var(--bronze); }
 .is-transparent .brand-mark .door, .site-footer .brand-mark .door, .menu-open .brand-mark .door { fill: var(--gold); }
@@ -738,7 +738,7 @@ h1 em, h2 em, h3 em, .statement em, .display-italic {
     linear-gradient(180deg, rgba(26, 20, 16, .55) 0%, rgba(26, 20, 16, .42) 30%, rgba(26, 20, 16, .55) 60%, rgba(26, 20, 16, .88) 100%),
     linear-gradient(90deg, rgba(26, 20, 16, .35) 0%, rgba(26, 20, 16, 0) 70%);
 }
-.hero h1, .hero .lede, .hero .eyebrow { text-shadow: 0 1px 24px rgba(20, 15, 12, .45); }
+.hero .lede, .hero .eyebrow { text-shadow: 0 1px 24px rgba(20, 15, 12, .45); }
 .hero-foot { margin-top: 0; padding-top: 1.1rem; }
 
 /* Centered statement (intro) */
